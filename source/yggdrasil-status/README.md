@@ -82,4 +82,4 @@ payload hashes and Git provenance, and the installer names the version it
 installs.
 
 For the full RPC contract, architecture, safety matrix and operations guide,
-start at the [project repository](https://github.com/Plasmoid77/Yggdrasil-OpenWRT).
+start at the [project repository](https://github.com/Plasmoid77/yggdrasil-openwrt).

@@ -16,7 +16,7 @@
 set -u
 umask 077
 
-VERSION='3.1.0'
+VERSION='3.1.1'
 SELF="${0##*/}"
 # Piped straight from a URL — wget -qO- ... | sh -s -- ... — $0 is the shell, so
 # the banner and the usage text would announce themselves as "sh".
@@ -67,7 +67,7 @@ STATUS_PKG=''
 # compromised release. Use --status-pkg with your own verified build when that
 # distinction matters.
 STATUS_VERSION=''
-STATUS_REPO='Plasmoid77/Yggdrasil-OpenWRT'
+STATUS_REPO='Plasmoid77/yggdrasil-openwrt'
 STATUS_API="https://api.github.com/repos/$STATUS_REPO/releases/latest"
 STATUS_RELEASE_BASE="https://github.com/$STATUS_REPO/releases/download"
 STATUS_BASE=''
@@ -1123,10 +1123,15 @@ ygg_edge_url() {
     [ -n "${GITHUB_TOKEN:-}" ] && yeu_auth="Authorization: Bearer ${GITHUB_TOKEN}"
     yeu_tmp="$(mktemp "${TMPDIR:-/tmp}/ygg-releases.XXXXXX")" || return 1
     status_fetch "$YGG_RELEASES_API" "$yeu_tmp" "$yeu_auth" || { rm -f "$yeu_tmp"; return 1; }
+    yeu_want="$(lower_str "$STATUS_RELEASE_BASE")"
     for yeu_u in $(jsonfilter -i "$yeu_tmp" -e '@[*].assets[*].browser_download_url' 2>/dev/null); do
         case "$yeu_u" in *[!A-Za-z0-9._/:+-]*) continue ;; esac
-        case "$yeu_u" in
-            "$STATUS_RELEASE_BASE"/yggdrasil-*/yggdrasil-*_"$yeu_arch".apk)
+        # GitHub owner/repository names are case-insensitive and the API
+        # reports the current case: compare the repository part without case.
+        yeu_base="${yeu_u%%/releases/download/*}/releases/download"
+        [ "$(lower_str "$yeu_base")" = "$yeu_want" ] || continue
+        case "${yeu_u#"$yeu_base"/}" in
+            yggdrasil-*/yggdrasil-*_"$yeu_arch".apk)
                 rm -f "$yeu_tmp"
                 printf '%s\n' "$yeu_u"
                 return 0 ;;

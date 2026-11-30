@@ -8,13 +8,13 @@ deployer 3.0.0 / status v7.0; the tested result is deployer 3.0.1 /
 status v7.0.1. This is an upgrade and idempotent rerun on a working router.
 
 Runtime source: commit `383ce8187f979d71150b71bc8e0c2f0d9b1aaab9`
-([PR #33](https://github.com/Plasmoid77/Yggdrasil-OpenWRT/pull/33)).
+([PR #33](https://github.com/Plasmoid77/yggdrasil-openwrt/pull/33)).
 Test portability corrections:
 `e3e620cfd429035e160edbd5cdfb5a19557365b4`
-([PR #34](https://github.com/Plasmoid77/Yggdrasil-OpenWRT/pull/34));
+([PR #34](https://github.com/Plasmoid77/yggdrasil-openwrt/pull/34));
 these do not change the release payload or deployer.
 
-[Status v7.0.1](https://github.com/Plasmoid77/Yggdrasil-OpenWRT/releases/tag/status-v7.0.1)
+[Status v7.0.1](https://github.com/Plasmoid77/yggdrasil-openwrt/releases/tag/status-v7.0.1)
 was built by the release workflow from the runtime source commit above.
 Candidate and published archive bytes matched:
 

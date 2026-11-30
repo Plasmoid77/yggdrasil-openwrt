@@ -34,7 +34,7 @@ Run it in a root shell **on the router**. OpenWrt ships `wget`
 
 ```sh
 wget -O deploy-openwrt-yggdrasil.sh \
-  https://raw.githubusercontent.com/Plasmoid77/Yggdrasil-OpenWRT/main/deploy/deploy-openwrt-yggdrasil.sh
+  https://raw.githubusercontent.com/Plasmoid77/yggdrasil-openwrt/main/deploy/deploy-openwrt-yggdrasil.sh
 sh deploy-openwrt-yggdrasil.sh -y \
   --peer tls://<host>:<port> \
   --peer wss://<host>:<port> \
@@ -63,7 +63,7 @@ the restore hook (see [Surviving a sysupgrade](#surviving-a-sysupgrade)) from
 carries another version.
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/Plasmoid77/Yggdrasil-OpenWRT/main/deploy/deploy-openwrt-yggdrasil.sh \
+wget -qO- https://raw.githubusercontent.com/Plasmoid77/yggdrasil-openwrt/main/deploy/deploy-openwrt-yggdrasil.sh \
   | sh -s -- --peer tls://<host>:<port> --trusted <TRUSTED_YGG_IPV6>
 ```
 
@@ -653,7 +653,7 @@ edited after every release and would silently rot the day someone forgot.
 ```sh
 (
   set -e
-  repo='Plasmoid77/Yggdrasil-OpenWRT'
+  repo='Plasmoid77/yggdrasil-openwrt'
   work="$(mktemp -d /tmp/ygg-status-install.XXXXXX)"
   trap 'rm -rf "$work"' EXIT
   cd "$work"
@@ -734,8 +734,8 @@ Internet DNS must remain on the normal Wi-Fi/Ethernet or VPN resolver.
 Clone this repository on the Linux client:
 
 ```sh
-git clone https://github.com/Plasmoid77/Yggdrasil-OpenWRT.git
-cd Yggdrasil-OpenWRT
+git clone https://github.com/Plasmoid77/yggdrasil-openwrt.git
+cd yggdrasil-openwrt
 ```
 
 Set Yggdrasil's interface name in `/etc/yggdrasil.conf`, and do not create a

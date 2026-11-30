@@ -1,5 +1,18 @@
 # CHANGELOG — OpenWrt + Yggdrasil routed LAN / LuCI Status
 
+## 2026-11-30 — repository renamed to yggdrasil-openwrt; deployer 3.1.1
+
+- The GitHub repository is now `Plasmoid77/yggdrasil-openwrt`; the project
+  keeps its name. GitHub names are case-insensitive, so old URLs still work.
+  Links, the clone directory in the installation guide and the deployer's
+  `STATUS_REPO` use the new name.
+- Deployer 3.1.1: `--ygg-edge` and the restore of a release build after a
+  sysupgrade compare the download URLs the GitHub API reports with this
+  repository without regard to case. The API now reports the new name, so
+  3.1.0 and older find no build there. On a router that uses a release build,
+  rerun the deployer or update `STATUS_REPO` in
+  `/etc/yggdrasil-openwrt/deploy.sh`.
+
 ## 2026-11-16 — docs: mwan3 configuration moved to mwan3-preset
 
 - The detailed mwan3 tracking settings added to the operations guide earlier
@@ -1148,7 +1161,7 @@ the routed-prefix set. `yggdrasilctl` is optional: without it, or with nothing
 peering and nothing remembered, the column is simply empty. Covered by two new
 backend fixture groups and verified on the test router, including the
 remembered path. Released as
-[`status-v5.2`](https://github.com/Plasmoid77/Yggdrasil-OpenWRT/releases/tag/status-v5.2).
+[`status-v5.2`](https://github.com/Plasmoid77/yggdrasil-openwrt/releases/tag/status-v5.2).
 
 ## v5.9 — private-key handling and factory-reset revalidation
 

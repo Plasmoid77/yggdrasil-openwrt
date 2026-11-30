@@ -18,7 +18,7 @@ extract_function() {
         found && /^}$/ { exit }
     ' "$SCRIPT"
 }
-for f in keep_list keep_on_sysupgrade ygg_edge_url restore_hook_text; do
+for f in keep_list keep_on_sysupgrade lower_str ygg_edge_url restore_hook_text; do
     body="$(extract_function "$f")"
     [ -n "$body" ] || { echo "FAIL: function $f not found in deployer" >&2; exit 1; }
     eval "$body"
@@ -52,7 +52,7 @@ DO_DNS=1; printf '/etc/example\n' > "$SYSUPGRADE_CONF"; DRY_RUN=1; keep_on_sysup
 echo 'PASS: own files listed once in sysupgrade.conf, operator lines kept, dry run writes nothing'
 
 # 2. the newest build for this architecture, from this repository only
-STATUS_RELEASE_BASE='https://github.com/Plasmoid77/Yggdrasil-OpenWRT/releases/download'
+STATUS_RELEASE_BASE='https://github.com/Plasmoid77/yggdrasil-openwrt/releases/download'
 YGG_RELEASES_API='https://api.example/releases'
 status_fetch() { : > "$2"; }
 pkg_arch() { echo aarch64_cortex-a53; }
@@ -70,6 +70,13 @@ $B/yggdrasil-0.5.13-r1-aarch64/yggdrasil-0.5.13-r1_aarch64_cortex-a53.apk"
 URLS="$B/yggdrasil-x/yggdrasil-1_aarch64_cortex-a53.apk;rm -rf
 $B/yggdrasil-0.5.15-r1-mips/yggdrasil-0.5.15-r1_mipsel_24kc.apk"
 if ygg_edge_url >/dev/null; then fail 'accepted a foreign-arch or malformed URL'; fi
+# GitHub repository names are case-insensitive and the API reports the current
+# case, so a repository renamed only in case must still be this repository.
+URLS='https://github.com/Plasmoid77/Yggdrasil-OpenWRT/releases/download/yggdrasil-0.5.15-r1-aarch64/yggdrasil-0.5.15-r1_aarch64_cortex-a53.apk'
+[ "$(ygg_edge_url)" = "$URLS" ] || fail 'rejected this repository written in another case'
+URLS='https://github.com/Plasmoid77/yggdrasil-openwrt-x/releases/download/yggdrasil-0.5.15-r1-aarch64/yggdrasil-0.5.15-r1_aarch64_cortex-a53.apk
+https://github.com/plasmoid77/yggdrasil-openwrt/releases/download/yggdrasil-0.5.15-r1-aarch64/YGGDRASIL-0.5.15-r1_aarch64_cortex-a53.apk'
+if ygg_edge_url >/dev/null; then fail 'accepted another repository or a file name in another case'; fi
 echo 'PASS: the newest same-arch build of this repository, nothing else'
 
 # 3. the restore hook: quiet when everything is there, --restore otherwise
